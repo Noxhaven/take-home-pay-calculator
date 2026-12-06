@@ -3,8 +3,9 @@ export const TAX_YEAR = '2026/27';
 export const RATES = {
   personalAllowance: 12570,
   taperFrom: 100000,
+  basicRateLimit: 37700,
   basicRateCeiling: 50270,
-  additionalRateFrom: 125140,
+  additionalRateLimit: 125140,
   basicRate: 0.2,
   higherRate: 0.4,
   additionalRate: 0.45,
@@ -59,8 +60,8 @@ export function calcAnnualIncomeTax(annualPay, codeInfo) {
   const pa = codeInfo.mode === 'standard' ? codeInfo.allowance : 0;
   const taxable = annualPay - pa;
   if (taxable <= 0) return 0;
-  const basicWidth = RATES.basicRateCeiling - RATES.personalAllowance;
-  const higherCap = RATES.additionalRateFrom - pa;
+  const basicWidth = RATES.basicRateLimit;
+  const higherCap = RATES.additionalRateLimit;
   return (
     Math.min(taxable, basicWidth) * RATES.basicRate +
     Math.max(0, Math.min(taxable, higherCap) - basicWidth) * RATES.higherRate +

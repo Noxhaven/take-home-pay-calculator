@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
-  RATES,
   parseTaxCode,
   calcAnnualIncomeTax,
   calcPeriodNI,
@@ -62,8 +61,28 @@ describe('student loan Plan 2', () => {
     assert.equal(calcAnnualStudentLoan(28000, 'p2'), 0);
   });
 
-  it('9% above threshold', () => {
-    approx(calcAnnualStudentLoan(35000, 'p2'), (35000 - RATES.studentLoan.p2.threshold) * 0.09);
+  it('9% above the published £29,385 threshold', () => {
+    approx(calcAnnualStudentLoan(35000, 'p2'), (35000 - 29385) * 0.09);
+  });
+});
+
+describe('income after allowances (2026/27 bands)', () => {
+  it('tapers 1257L at £110,000', () => {
+    const info = parseTaxCode('1257L', 110000);
+    assert.equal(info.allowance, 7570);
+    assert.equal(calcAnnualIncomeTax(110000, info), 33432);
+  });
+
+  it('1257L at £150,000: allowance gone, 45% above £125,140', () => {
+    const info = parseTaxCode('1257L', 150000);
+    assert.equal(info.allowance, 0);
+    assert.equal(calcAnnualIncomeTax(150000, info), 53703);
+  });
+
+  it('K100 at £140,000 charges 45% only above £125,140 of taxable income', () => {
+    const info = parseTaxCode('K100', 140000);
+    assert.equal(info.allowance, -1000);
+    assert.equal(calcAnnualIncomeTax(140000, info), 49653);
   });
 });
 
