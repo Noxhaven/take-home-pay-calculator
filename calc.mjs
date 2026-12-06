@@ -83,28 +83,27 @@ export function calcAnnualStudentLoan(annualPay, planKey) {
   return (annualPay - plan.threshold) * plan.rate;
 }
 
-/**
- * @param {object} input
- * @returns {object|null} breakdown, or null if period unset
- */
+function nonNegative(n) {
+  const v = Number(n);
+  return Number.isFinite(v) && v > 0 ? v : 0;
+}
+
 export function computeTakeHome(input) {
-  const {
-    period,
-    rate = 0,
-    otrate = 0,
-    hours = 0,
-    othours = 0,
-    shiftAllowAmt = 0,
-    shiftAllowMode = 'fixed',
-    supplementAmt = 0,
-    supplementMode = 'hourly',
-    bonusAmt = 0,
-    bonusMode = 'fixed',
-    pensionPct = 0,
-    extraSacrifice = 0,
-    taxCode = '',
-    studentLoan = '',
-  } = input;
+  const period = input.period;
+  const rate = nonNegative(input.rate);
+  const otrate = nonNegative(input.otrate);
+  const hours = nonNegative(input.hours);
+  const othours = nonNegative(input.othours);
+  const shiftAllowAmt = nonNegative(input.shiftAllowAmt);
+  const shiftAllowMode = input.shiftAllowMode ?? 'fixed';
+  const supplementAmt = nonNegative(input.supplementAmt);
+  const supplementMode = input.supplementMode ?? 'hourly';
+  const bonusAmt = nonNegative(input.bonusAmt);
+  const bonusMode = input.bonusMode ?? 'fixed';
+  const pensionPct = nonNegative(input.pensionPct);
+  const extraSacrifice = nonNegative(input.extraSacrifice);
+  const taxCode = input.taxCode ?? '';
+  const studentLoan = input.studentLoan ?? '';
 
   if (!period || !RATES.periodsPerYear[period]) return null;
 
