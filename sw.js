@@ -1,4 +1,4 @@
-const CACHE = 'take-home-v14';
+const CACHE = 'take-home-v15';
 const ASSETS = [
   './',
   './index.html',
