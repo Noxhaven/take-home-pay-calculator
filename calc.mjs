@@ -115,8 +115,7 @@ export function computeTakeHome(input) {
   const shiftAllow = optionalExtra(shiftAllowAmt, shiftAllowMode, basicPay, 0);
   const supplement = optionalExtra(supplementAmt, supplementMode, 0, totalHours);
   const payBeforeBonus = basicPay + otPay + shiftAllow + supplement;
-  const bonus =
-    bonusAmt > 0 ? (bonusMode === 'pct' ? payBeforeBonus * (bonusAmt / 100) : bonusAmt) : 0;
+  const bonus = optionalExtra(bonusAmt, bonusMode, payBeforeBonus, 0);
   const gross = payBeforeBonus + bonus;
   const pen = gross * (pensionPct / 100);
   const sac = pen + extraSacrifice;
